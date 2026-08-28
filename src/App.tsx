@@ -14,12 +14,14 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
 import { MetroTerminal } from './components/MetroTerminal';
+import { QrModal } from './components/QrModal';
 import { AppId } from './types';
 
 export default function App() {
   const [selectedApp, setSelectedApp] = useState<AppId>('aurapulse');
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isMetroOpen, setIsMetroOpen] = useState(false);
+  const [isQrOpen, setIsQrOpen] = useState(false);
 
   const handleSelectAppAndScroll = (appId: AppId) => {
     setSelectedApp(appId);
@@ -42,6 +44,7 @@ export default function App() {
       <Navbar
         onOpenResume={() => setIsResumeOpen(true)}
         onOpenMetro={() => setIsMetroOpen(true)}
+        onOpenQr={() => setIsQrOpen(true)}
       />
 
       {/* Main Content Sections */}
@@ -49,12 +52,14 @@ export default function App() {
         <HeroSection
           onOpenResume={() => setIsResumeOpen(true)}
           onJumpToSimulator={handleJumpToSimulator}
+          onOpenQr={() => setIsQrOpen(true)}
         />
 
         <SimulatorSection
           selectedApp={selectedApp}
           onSelectApp={setSelectedApp}
           onOpenMetro={() => setIsMetroOpen(true)}
+          onOpenQr={() => setIsQrOpen(true)}
         />
 
         <ProjectsShowcase
@@ -80,6 +85,11 @@ export default function App() {
       <MetroTerminal
         isOpen={isMetroOpen}
         onClose={() => setIsMetroOpen(false)}
+      />
+
+      <QrModal
+        isOpen={isQrOpen}
+        onClose={() => setIsQrOpen(false)}
       />
     </div>
   );

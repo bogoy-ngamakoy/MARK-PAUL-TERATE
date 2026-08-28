@@ -98,7 +98,7 @@ export const ZenithChatApp: React.FC = () => {
             <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-slate-950" />
           </div>
           <div>
-            <div className="font-bold text-slate-100 text-xs">Mark Terente</div>
+            <div className="font-bold text-slate-100 text-xs">Mark Terante</div>
             <div className="text-[10px] text-emerald-400 font-mono">
               {isTyping ? 'Typing in React Native...' : 'Online • University of Mindanao'}
             </div>

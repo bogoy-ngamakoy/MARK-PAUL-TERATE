@@ -44,7 +44,7 @@ export const ArchitectureDiagram: React.FC = () => {
             React Native 0.76+ New Architecture Deep Dive
           </h3>
           <p className="text-xs text-slate-400 mt-0.5">
-            How Mark Terente designs applications for native-level responsiveness and zero frame drops.
+            How Mark Terante designs applications for native-level responsiveness and zero frame drops.
           </p>
         </div>
         <span className="px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-mono font-bold uppercase tracking-wider self-start sm:self-auto">

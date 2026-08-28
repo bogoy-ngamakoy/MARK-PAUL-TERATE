@@ -29,7 +29,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ onSelectAppA
               Featured React Native Applications
             </h2>
             <p className="text-sm sm:text-base text-slate-400 mt-2 max-w-2xl">
-              Engineered by Mark Terente with high-performance animations, offline-first architectures, and zero-compromise cross-platform parity.
+              Engineered by Mark Terante with high-performance animations, offline-first architectures, and zero-compromise cross-platform parity.
             </p>
           </div>
 

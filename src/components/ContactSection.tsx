@@ -152,7 +152,7 @@ export const ContactSection: React.FC = () => {
                     Message Dispatched to Mark!
                   </h3>
                   <p className="text-xs text-slate-400 max-w-sm mx-auto">
-                    Thank you for reaching out. Mark Terente will get back to you via your email address shortly.
+                    Thank you for reaching out. Mark Terante will get back to you via your email address shortly.
                   </p>
                 </div>
               ) : (

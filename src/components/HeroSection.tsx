@@ -1,13 +1,14 @@
 import React from 'react';
-import { Smartphone, Sparkles, Terminal, ArrowRight, Download, CheckCircle2, Cpu, Zap, Layers, ShieldCheck } from 'lucide-react';
+import { Smartphone, Sparkles, Terminal, ArrowRight, Download, CheckCircle2, Cpu, Zap, Layers, ShieldCheck, QrCode } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface HeroSectionProps {
   onOpenResume: () => void;
   onJumpToSimulator: () => void;
+  onOpenQr: () => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume, onJumpToSimulator }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume, onJumpToSimulator, onOpenQr }) => {
   return (
     <section className="relative pt-12 pb-20 overflow-hidden">
       {/* Background Subtle Grid & Indigo Ambient Glow */}
@@ -38,19 +39,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume, onJumpTo
           </p>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
             <button
               onClick={onJumpToSimulator}
-              className="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-indigo-500/25 active:scale-95 flex items-center gap-2"
+              className="px-7 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-indigo-500/25 active:scale-95 flex items-center gap-2 text-sm"
             >
               <Smartphone className="w-4 h-4" />
-              View My Work
+              Test Live Simulator
               <ArrowRight className="w-4 h-4" />
             </button>
 
             <button
+              onClick={onOpenQr}
+              className="px-6 py-3.5 bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 hover:text-white font-bold rounded-xl transition-all border border-indigo-500/30 active:scale-95 flex items-center gap-2 text-sm shadow-md"
+            >
+              <QrCode className="w-4 h-4 text-indigo-400" />
+              Open on Phone (QR)
+            </button>
+
+            <button
               onClick={onOpenResume}
-              className="px-8 py-3.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl transition-all border border-slate-700 active:scale-95 flex items-center gap-2"
+              className="px-6 py-3.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl transition-all border border-slate-700 active:scale-95 flex items-center gap-2 text-sm"
             >
               <Download className="w-4 h-4 text-indigo-400" />
               Download CV

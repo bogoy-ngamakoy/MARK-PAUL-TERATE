@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
-import { Smartphone, Code, FileText, Send, Menu, X, Github, Linkedin, Sparkles, Terminal } from 'lucide-react';
+import { Smartphone, Code, FileText, Send, Menu, X, Github, Linkedin, Sparkles, Terminal, QrCode } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface NavbarProps {
   onOpenResume: () => void;
   onOpenMetro: () => void;
+  onOpenQr: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenMetro }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenMetro, onOpenQr }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
@@ -52,6 +53,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenMetro }) => 
         {/* Action Controls */}
         <div className="hidden sm:flex items-center gap-3">
           <button
+            onClick={onOpenQr}
+            className="px-3.5 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-500/20 hover:text-white transition-all font-semibold text-xs flex items-center gap-1.5 active:scale-95 shadow-sm"
+            title="Scan QR Code to open on your phone"
+          >
+            <QrCode className="w-3.5 h-3.5 text-indigo-400" />
+            <span>Open on Phone</span>
+          </button>
+
+          <button
             onClick={onOpenMetro}
             className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-indigo-400 hover:border-indigo-500/40 transition-all font-mono text-xs flex items-center gap-1.5"
             title="Open Metro Terminal CLI"
@@ -79,6 +89,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenMetro }) => 
 
         {/* Mobile Hamburger Toggle */}
         <div className="flex sm:hidden items-center gap-2">
+          <button
+            onClick={onOpenQr}
+            className="p-2 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300"
+            title="QR Code"
+          >
+            <QrCode className="w-4 h-4" />
+          </button>
           <button
             onClick={onOpenResume}
             className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs"
@@ -111,6 +128,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenMetro }) => 
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
+                onOpenQr();
+              }}
+              className="flex-1 py-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-semibold flex items-center justify-center gap-1.5"
+            >
+              <QrCode className="w-3.5 h-3.5" />
+              Scan QR
+            </button>
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
                 onOpenMetro();
               }}
               className="flex-1 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5"
@@ -123,7 +150,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenMetro }) => 
               onClick={() => setMobileMenuOpen(false)}
               className="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold text-center shadow-lg shadow-indigo-500/20"
             >
-              Contact Mark
+              Contact
             </a>
           </div>
         </div>

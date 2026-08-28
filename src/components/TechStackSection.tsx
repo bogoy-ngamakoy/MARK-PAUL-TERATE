@@ -27,7 +27,7 @@ export const TechStackSection: React.FC = () => {
             Mobile Technology & Architecture Stack
           </h2>
           <p className="text-sm sm:text-base text-slate-400">
-            A comprehensive overview of Mark Terente’s proficiency across the React Native and cross-platform mobile ecosystem.
+            A comprehensive overview of Mark Terante’s proficiency across the React Native and cross-platform mobile ecosystem.
           </p>
         </div>
 

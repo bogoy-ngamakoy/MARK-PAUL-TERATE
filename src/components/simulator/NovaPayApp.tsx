@@ -19,7 +19,7 @@ export const NovaPayApp: React.FC = () => {
   ];
 
   const recentTransactions = [
-    { title: 'Payment to Mark Terente (Expo EAS)', date: 'Today, 2:40 PM', amount: '-$149.00', type: 'out' },
+    { title: 'Payment to Mark Terante (Expo EAS)', date: 'Today, 2:40 PM', amount: '-$149.00', type: 'out' },
     { title: 'UM Capstone Project Grant', date: 'Yesterday, 10:15 AM', amount: '+$1,200.00', type: 'in' },
     { title: 'Apple Developer Membership', date: 'Aug 24, 2026', amount: '-$99.00', type: 'out' },
   ];

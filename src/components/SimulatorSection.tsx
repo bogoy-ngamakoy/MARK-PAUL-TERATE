@@ -2,19 +2,21 @@ import React, { useState } from 'react';
 import { PhoneFrame } from './simulator/PhoneFrame';
 import { MOBILE_PROJECTS } from '../data/portfolioData';
 import { AppId, DeviceType } from '../types';
-import { Code2, Cpu, Sparkles, Check, Copy, ExternalLink, Smartphone, Terminal, Zap, ShieldCheck, Flame, Utensils, CreditCard, MessageSquare, CheckSquare } from 'lucide-react';
+import { Code2, Cpu, Sparkles, Check, Copy, ExternalLink, Smartphone, Terminal, Zap, ShieldCheck, Flame, Utensils, CreditCard, MessageSquare, CheckSquare, QrCode } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 interface SimulatorSectionProps {
   selectedApp: AppId;
   onSelectApp: (app: AppId) => void;
   onOpenMetro: () => void;
+  onOpenQr?: () => void;
 }
 
 export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
   selectedApp,
   onSelectApp,
   onOpenMetro,
+  onOpenQr,
 }) => {
   const [deviceType, setDeviceType] = useState<DeviceType>('iphone');
   const [activeRightTab, setActiveRightTab] = useState<'architecture' | 'code'>('architecture');
@@ -52,8 +54,19 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
             Live React Native App Simulator
           </h2>
           <p className="text-sm sm:text-base text-slate-400">
-            Interact directly with Mark Terente’s production-grade mobile applications. Test gestures, check live telemetry, and inspect the underlying TypeScript & Reanimated codebase.
+            Interact directly with Mark Terante’s production-grade mobile applications. Test gestures, check live telemetry, and inspect the underlying TypeScript & Reanimated codebase.
           </p>
+          {onOpenQr && (
+            <div className="pt-1">
+              <button
+                onClick={onOpenQr}
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 hover:text-white text-xs font-semibold transition-all shadow-sm active:scale-95"
+              >
+                <QrCode className="w-3.5 h-3.5 text-indigo-400" />
+                <span>Want to test directly on your phone? Scan QR Code</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Apps Navigation Selector Ribbon */}
