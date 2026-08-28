@@ -247,7 +247,7 @@ export const ContactSection: React.FC = () => {
                     className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/25 active:scale-95 transition-all"
                   >
                     <Send className="w-4 h-4" />
-                    Send Project Inquiry to Mark Terente
+                    Send Project Inquiry to {PERSONAL_INFO.name}
                   </button>
                 </form>
               )}

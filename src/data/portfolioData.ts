@@ -1,19 +1,19 @@
 import { MobileAppProject, SkillCategory, ExperienceItem } from '../types';
 
 export const PERSONAL_INFO = {
-  name: 'Mark Terente',
+  name: 'Mark Terante',
   title: 'React Native & Mobile Systems Engineer',
   subtitle: 'Building silky-smooth, 60fps cross-platform mobile experiences with React Native, Expo, and the New Architecture.',
   email: 'm.terante.146537.tc@umindanao.edu.ph',
-  altEmail: 'mark.terente.dev@gmail.com',
+  altEmail: 'mark.terante.dev@gmail.com',
   phone: '+63 948 123 4567',
   location: 'Davao / Tagum City, Philippines',
   university: 'University of Mindanao',
   degree: 'Bachelor of Science in Information Technology',
   availability: 'Available for Full-time Roles, Freelance Mobile Apps & Contract Engagements',
-  github: 'https://github.com/markterente',
-  linkedin: 'https://linkedin.com/in/markterente',
-  twitter: 'https://twitter.com/markterentedev',
+  github: 'https://github.com/markterante',
+  linkedin: 'https://linkedin.com/in/markterante',
+  twitter: 'https://twitter.com/markterantedev',
   bio: 'Passionate Mobile Engineer and React Native specialist with a deep obsession for native-grade UI responsiveness, fluid gesture physics, and clean offline-first architecture. Experienced in shipping cross-platform iOS & Android apps using Expo EAS, Reanimated 3, TypeScript, and modern state architectures.',
   stats: [
     { label: 'React Native Apps Built', value: '14+' },
@@ -42,7 +42,7 @@ export const MOBILE_PROJECTS: MobileAppProject[] = [
       'Apple HealthKit & Google Health Connect sync bridge',
     ],
     techStack: ['React Native 0.76', 'Expo SDK 52', 'Reanimated 3', 'TypeScript', 'Expo SQLite', 'Zustand', 'NativeWind'],
-    githubUrl: 'https://github.com/markterente/aurapulse-mobile',
+    githubUrl: 'https://github.com/markterante/aurapulse-mobile',
     demoMetrics: {
       fps: '60.0 FPS',
       bundleSize: '8.4 MB',
@@ -105,7 +105,7 @@ export const AuraPulseScreen = () => {
       'Stripe Mobile SDK checkout sheet integration',
     ],
     techStack: ['React Native', 'Expo Router', 'TanStack Query', 'Gorhom Bottom Sheet', 'Zustand', 'Stripe SDK'],
-    githubUrl: 'https://github.com/markterente/quickbite-mobile',
+    githubUrl: 'https://github.com/markterante/quickbite-mobile',
     demoMetrics: {
       fps: '59.8 FPS',
       bundleSize: '9.1 MB',
@@ -184,7 +184,7 @@ export const useOrderCart = create<CartStore>()(
       'Secure WebSocket ticker for live crypto rate feeds',
     ],
     techStack: ['React Native 0.76', 'Expo Crypto', 'react-native-mmkv', 'Lucide Icons', 'Reanimated 3'],
-    githubUrl: 'https://github.com/markterente/novapay-wallet',
+    githubUrl: 'https://github.com/markterante/novapay-wallet',
     demoMetrics: {
       fps: '60.0 FPS',
       bundleSize: '7.8 MB',
@@ -239,7 +239,7 @@ export async function promptBiometricAuth(): Promise<boolean> {
       'Voice memo audio waveform preview and slider controls',
     ],
     techStack: ['React Native', '@shopify/flash-list', 'Expo AV', 'Zustand', 'Socket.IO Client'],
-    githubUrl: 'https://github.com/markterente/zenith-chat',
+    githubUrl: 'https://github.com/markterante/zenith-chat',
     demoMetrics: {
       fps: '60.0 FPS',
       bundleSize: '8.1 MB',
@@ -292,7 +292,7 @@ export const FlashMessageList = ({ messages, currentUserId }: any) => {
       'Haptic feedback on item completion and long-press',
     ],
     techStack: ['React Native', 'Gesture Handler', 'Reanimated 3', 'WatermelonDB', 'Expo Haptics'],
-    githubUrl: 'https://github.com/markterente/taskflow-rn',
+    githubUrl: 'https://github.com/markterante/taskflow-rn',
     demoMetrics: {
       fps: '60.0 FPS',
       bundleSize: '7.2 MB',
@@ -438,7 +438,7 @@ export const EXPERIENCE_EDUCATION: ExperienceItem[] = [
 ];
 
 export const TERMINAL_COMMANDS: Record<string, string> = {
-  'npx expo start': `Starting project at /workspace/mark-terente-apps...
+  'npx expo start': `Starting project at /workspace/mark-terante-apps...
  Metro waiting on exp://192.168.1.100:8081
  Scan the QR code above with Expo Go (Android) or the Camera app (iOS)
 
@@ -450,22 +450,22 @@ export const TERMINAL_COMMANDS: Record<string, string> = {
 › Press m │ toggle menu
 
 › Metro ready in 480ms. [Hermes Engine: ACTIVE] [New Architecture: ENABLED]`,
-  'npm run android': `> mark-terente-portfolio@1.0.0 android
+  'npm run android': `> mark-terante-portfolio@1.0.0 android
 > react-native run-android --mode=debug
 
 info Starting JS server...
-info Building and installing the app on the device (com.markterente.portfolio)...
+info Building and installing the app on the device (com.markterante.portfolio)...
 info Installing APK 'app-debug.apk' on 'Pixel_9_Pro_API_35'...
 Installed on 1 device.
 
 BUILD SUCCESSFUL in 3.4s
-info Starting the app (com.markterente.portfolio/.MainActivity)...
-Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.markterente.portfolio/.MainActivity }`,
+info Starting the app (com.markterante.portfolio/.MainActivity)...
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.markterante.portfolio/.MainActivity }`,
   'eas build --platform all': `[EAS Build] Building for iOS and Android
 ✔ Credentials configured
 ✔ Uploaded archive (12.4 MB)
-✔ Build started for Android: https://expo.dev/accounts/markterente/projects/apps/builds/a920-41
-✔ Build started for iOS: https://expo.dev/accounts/markterente/projects/apps/builds/i104-99
+✔ Build started for Android: https://expo.dev/accounts/markterante/projects/apps/builds/a920-41
+✔ Build started for iOS: https://expo.dev/accounts/markterante/projects/apps/builds/i104-99
 [Android] Build succeeded! Generated APK: AuraPulse-v1.4.0.apk (8.4 MB)
 [iOS] Build succeeded! Generated IPA: AuraPulse-v1.4.0.ipa (14.1 MB)`,
   'help': `Available Metro & Expo Commands:
@@ -474,7 +474,7 @@ Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.L
   • eas build --platform all     - Trigger cloud EAS release build
   • mark --info                  - Display developer profile & credentials
   • clear                        - Clear the terminal screen`,
-  'mark --info': `Name: Mark Terente
+  'mark --info': `Name: Mark Terante
 Role: React Native Mobile Engineer
 Education: University of Mindanao (BSIT)
 Location: Davao / Tagum, Philippines

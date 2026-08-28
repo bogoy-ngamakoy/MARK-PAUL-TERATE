@@ -23,7 +23,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
         <div className="px-6 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="font-bold text-sm text-white">Curriculum Vitae</span>
-            <span className="text-xs font-mono text-indigo-400 font-semibold">• Mark Terente</span>
+            <span className="text-xs font-mono text-indigo-400 font-semibold">• {PERSONAL_INFO.name}</span>
           </div>
 
           <div className="flex items-center gap-2">

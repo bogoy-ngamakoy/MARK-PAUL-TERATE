@@ -59,7 +59,7 @@ export const MetroTerminal: React.FC<MetroTerminalProps> = ({ isOpen, onClose })
             </div>
             <div className="ml-3 flex items-center gap-1.5 text-slate-300 font-semibold">
               <Terminal className="w-3.5 h-3.5 text-indigo-400" />
-              <span>metro-bundler@mark-terente: ~ /workspace</span>
+              <span>metro-bundler@mark-terante: ~ /workspace</span>
             </div>
           </div>
 
@@ -93,15 +93,15 @@ export const MetroTerminal: React.FC<MetroTerminalProps> = ({ isOpen, onClose })
         {/* Terminal Output Body */}
         <div className="flex-1 overflow-y-auto p-4 space-y-4 text-slate-300 leading-relaxed no-scrollbar">
           <div className="text-slate-400 text-[11px] pb-2 border-b border-slate-900">
-            Welcome to Mark Terente’s React Native Metro Bundler Interactive CLI.
+            Welcome to Mark Terante’s React Native Metro Bundler Interactive CLI.
             Type <span className="text-indigo-400 font-bold">help</span> to view commands or click the chips above.
           </div>
 
           {history.map((item, idx) => (
-            <div key={idx} className="space-y-1.5">
+            <div key={idx} className="space-y-1">
               <div className="flex items-center gap-2 text-indigo-400 font-bold">
                 <span>➜</span>
-                <span className="text-emerald-400">mark-terente-apps</span>
+                <span className="text-emerald-400">mark-terante-apps</span>
                 <span className="text-slate-400">$</span>
                 <span className="text-white">{item.command}</span>
               </div>
