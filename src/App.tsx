@@ -64,6 +64,10 @@ export default function App() {
 
         <ProjectsShowcase
           onSelectAppAndScroll={handleSelectAppAndScroll}
+          onOpenQr={(appId) => {
+            if (appId) setSelectedApp(appId);
+            setIsQrOpen(true);
+          }}
         />
 
         <TechStackSection />
@@ -90,6 +94,7 @@ export default function App() {
       <QrModal
         isOpen={isQrOpen}
         onClose={() => setIsQrOpen(false)}
+        initialAppId={selectedApp}
       />
     </div>
   );

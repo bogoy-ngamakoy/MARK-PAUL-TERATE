@@ -21,6 +21,8 @@ export interface MobileAppProject {
     startupTime: string;
   };
   screensCount: number;
+  expoSnackUrl?: string;
+  expoDependencies?: string[];
   sampleCodeSnippet: {
     filename: string;
     language: string;

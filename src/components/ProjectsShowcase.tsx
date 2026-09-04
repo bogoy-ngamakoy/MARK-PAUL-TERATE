@@ -6,9 +6,13 @@ import confetti from 'canvas-confetti';
 
 interface ProjectsShowcaseProps {
   onSelectAppAndScroll: (appId: AppId) => void;
+  onOpenQr?: (appId?: AppId) => void;
 }
 
-export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ onSelectAppAndScroll }) => {
+export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({
+  onSelectAppAndScroll,
+  onOpenQr,
+}) => {
   const [filter, setFilter] = useState<string>('All');
 
   const categories = ['All', 'Health & Fitness', 'E-Commerce & Food', 'Fintech & Web3', 'Social & Communication', 'Productivity'];
@@ -130,6 +134,17 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ onSelectAppA
                   <Play className="w-3 h-3 fill-current" />
                   Launch in Simulator
                 </button>
+
+                {onOpenQr && (
+                  <button
+                    onClick={() => onOpenQr(project.id)}
+                    className="px-3 py-2.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 hover:text-white transition-all border border-indigo-500/30 flex items-center gap-1 text-xs font-semibold"
+                    title="Open in Expo Go on Phone"
+                  >
+                    <Smartphone className="w-3.5 h-3.5" />
+                    <span>Expo</span>
+                  </button>
+                )}
 
                 <a
                   href={project.githubUrl}

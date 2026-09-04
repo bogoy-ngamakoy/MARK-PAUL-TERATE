@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { PhoneFrame } from './simulator/PhoneFrame';
 import { MOBILE_PROJECTS } from '../data/portfolioData';
 import { AppId, DeviceType } from '../types';
-import { Code2, Cpu, Sparkles, Check, Copy, ExternalLink, Smartphone, Terminal, Zap, ShieldCheck, Flame, Utensils, CreditCard, MessageSquare, CheckSquare, QrCode } from 'lucide-react';
+import { Code2, Cpu, Sparkles, Check, Copy, ExternalLink, Smartphone, Terminal, Zap, ShieldCheck, Flame, Utensils, CreditCard, MessageSquare, CheckSquare, QrCode, Play } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import confetti from 'canvas-confetti';
 
 interface SimulatorSectionProps {
@@ -19,8 +20,9 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
   onOpenQr,
 }) => {
   const [deviceType, setDeviceType] = useState<DeviceType>('iphone');
-  const [activeRightTab, setActiveRightTab] = useState<'architecture' | 'code'>('architecture');
+  const [activeRightTab, setActiveRightTab] = useState<'architecture' | 'code' | 'expo'>('architecture');
   const [copied, setCopied] = useState(false);
+  const [copiedExpoCmd, setCopiedExpoCmd] = useState(false);
 
   const currentProject = MOBILE_PROJECTS.find((p) => p.id === selectedApp) || MOBILE_PROJECTS[0];
 
@@ -134,10 +136,10 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                   <button
                     onClick={() => setActiveRightTab('architecture')}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                       activeRightTab === 'architecture'
                         ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
                         : 'bg-slate-800 text-slate-400 hover:text-white'
@@ -147,7 +149,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                   </button>
                   <button
                     onClick={() => setActiveRightTab('code')}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
                       activeRightTab === 'code'
                         ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
                         : 'bg-slate-800 text-slate-400 hover:text-white'
@@ -155,6 +157,17 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                   >
                     <Code2 className="w-3.5 h-3.5" />
                     Source Code
+                  </button>
+                  <button
+                    onClick={() => setActiveRightTab('expo')}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                      activeRightTab === 'expo'
+                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
+                        : 'bg-slate-800 text-indigo-300 hover:text-white'
+                    }`}
+                  >
+                    <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                    Expo Go & Snack
                   </button>
                 </div>
               </div>
@@ -256,6 +269,97 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                   <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-xs font-mono overflow-x-auto max-h-[360px] leading-relaxed">
                     <code>{currentProject.sampleCodeSnippet.code}</code>
                   </pre>
+                </div>
+              )}
+
+              {/* Tab 3: Expo Go & Snack Hub */}
+              {activeRightTab === 'expo' && (
+                <div className="space-y-4">
+                  {/* Expo Badges & Summary */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+                    <div className="flex items-center gap-2">
+                      <span className="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 font-mono font-bold text-[11px]">
+                        Expo SDK 52
+                      </span>
+                      <span className="text-slate-400 font-mono text-[11px]">
+                        React Native 0.76 • Hermes V8
+                      </span>
+                    </div>
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-mono font-semibold">
+                      New Architecture Enabled
+                    </span>
+                  </div>
+
+                  {/* QR Presentation for Mobile */}
+                  <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row items-center gap-4">
+                    <div className="p-2.5 rounded-xl bg-white shadow-lg shrink-0">
+                      <QRCodeSVG
+                        value={currentProject.expoSnackUrl || `https://snack.expo.dev/@markterante/${currentProject.id}`}
+                        size={130}
+                        level="H"
+                        includeMargin={false}
+                        fgColor="#0f172a"
+                        bgColor="#ffffff"
+                      />
+                    </div>
+                    <div className="space-y-2 text-left">
+                      <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+                        Scan with Expo Go App
+                      </h4>
+                      <p className="text-xs text-slate-300 leading-relaxed">
+                        Open the <strong>Expo Go</strong> app on Android or the <strong>Camera</strong> app on iOS to run <strong className="text-white">{currentProject.name}</strong> directly on your physical device.
+                      </p>
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        <a
+                          href={currentProject.expoSnackUrl || `https://snack.expo.dev/@markterante/${currentProject.id}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition-all"
+                        >
+                          <Play className="w-3 h-3 fill-current" />
+                          Launch in Expo Snack
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                        <a
+                          href={(currentProject.expoSnackUrl || `https://snack.expo.dev/@markterante/${currentProject.id}`).replace(/^https:\/\//, 'exp://')}
+                          className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 border border-slate-700 active:scale-95 transition-all"
+                        >
+                          <Smartphone className="w-3 h-3 text-indigo-400" />
+                          Launch in Expo Go
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* CLI Quick Command */}
+                  <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5 font-mono text-xs">
+                    <div className="flex items-center justify-between text-slate-400 text-[11px]">
+                      <span className="flex items-center gap-1 text-indigo-400 font-bold">
+                        <Terminal className="w-3 h-3" />
+                        Expo CLI Command
+                      </span>
+                      <button
+                        onClick={() => {
+                          navigator.clipboard.writeText(`npx expo start --tunnel`);
+                          setCopiedExpoCmd(true);
+                          setTimeout(() => setCopiedExpoCmd(false), 2000);
+                        }}
+                        className="hover:text-white flex items-center gap-1 text-slate-400 transition-colors"
+                      >
+                        {copiedExpoCmd ? (
+                          <span className="text-emerald-400">Copied!</span>
+                        ) : (
+                          <>
+                            <Copy className="w-3 h-3" />
+                            <span>Copy Command</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                    <pre className="p-2 rounded-lg bg-slate-900 border border-slate-800/80 text-slate-300 text-[11px] overflow-x-auto">
+                      <code>npx expo start --tunnel</code>
+                    </pre>
+                  </div>
                 </div>
               )}
             </div>

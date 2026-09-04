@@ -53,8 +53,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume, onJumpTo
               onClick={onOpenQr}
               className="px-6 py-3.5 bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 hover:text-white font-bold rounded-xl transition-all border border-indigo-500/30 active:scale-95 flex items-center gap-2 text-sm shadow-md"
             >
-              <QrCode className="w-4 h-4 text-indigo-400" />
-              Open on Phone (QR)
+              <Smartphone className="w-4 h-4 text-indigo-400" />
+              Expo Go & Phone (QR)
             </button>
 
             <button

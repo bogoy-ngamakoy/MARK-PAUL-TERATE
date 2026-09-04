@@ -49,6 +49,8 @@ export const MOBILE_PROJECTS: MobileAppProject[] = [
       startupTime: '0.9s',
     },
     screensCount: 4,
+    expoSnackUrl: 'https://snack.expo.dev/@markterante/aurapulse-health',
+    expoDependencies: ['expo@~52.0.0', 'react-native-reanimated@~3.16.1', 'expo-sqlite@~15.0.0', 'zustand@^5.0.0', 'expo-haptics@~14.0.0'],
     sampleCodeSnippet: {
       filename: 'AuraPulseScreen.tsx',
       language: 'tsx',
@@ -112,6 +114,8 @@ export const AuraPulseScreen = () => {
       startupTime: '1.1s',
     },
     screensCount: 5,
+    expoSnackUrl: 'https://snack.expo.dev/@markterante/quickbite-delivery',
+    expoDependencies: ['expo@~52.0.0', 'expo-router@~4.0.0', '@gorhom/bottom-sheet@^5.0.0', '@tanstack/react-query@^5.0.0', 'expo-location@~18.0.0'],
     sampleCodeSnippet: {
       filename: 'useOrderCart.ts',
       language: 'ts',
@@ -191,6 +195,8 @@ export const useOrderCart = create<CartStore>()(
       startupTime: '0.8s',
     },
     screensCount: 4,
+    expoSnackUrl: 'https://snack.expo.dev/@markterante/novapay-wallet',
+    expoDependencies: ['expo@~52.0.0', 'expo-local-authentication@~15.0.0', 'expo-crypto@~14.0.0', 'expo-haptics@~14.0.0', 'react-native-mmkv@^3.0.0'],
     sampleCodeSnippet: {
       filename: 'BiometricAuthGuard.tsx',
       language: 'tsx',
@@ -246,6 +252,8 @@ export async function promptBiometricAuth(): Promise<boolean> {
       startupTime: '0.95s',
     },
     screensCount: 3,
+    expoSnackUrl: 'https://snack.expo.dev/@markterante/zenith-chat',
+    expoDependencies: ['expo@~52.0.0', '@shopify/flash-list@~1.7.0', 'expo-av@~15.0.0', 'zustand@^5.0.0', 'socket.io-client@^4.8.0'],
     sampleCodeSnippet: {
       filename: 'FlashMessageList.tsx',
       language: 'tsx',
@@ -299,6 +307,8 @@ export const FlashMessageList = ({ messages, currentUserId }: any) => {
       startupTime: '0.7s',
     },
     screensCount: 3,
+    expoSnackUrl: 'https://snack.expo.dev/@markterante/taskflow-rn',
+    expoDependencies: ['expo@~52.0.0', 'react-native-gesture-handler@~2.20.0', 'react-native-reanimated@~3.16.1', 'expo-haptics@~14.0.0'],
     sampleCodeSnippet: {
       filename: 'SwipeableTaskItem.tsx',
       language: 'tsx',

@@ -55,10 +55,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenMetro, onOpe
           <button
             onClick={onOpenQr}
             className="px-3.5 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-500/20 hover:text-white transition-all font-semibold text-xs flex items-center gap-1.5 active:scale-95 shadow-sm"
-            title="Scan QR Code to open on your phone"
+            title="Scan QR Code to open in Expo Go or Phone"
           >
-            <QrCode className="w-3.5 h-3.5 text-indigo-400" />
-            <span>Open on Phone</span>
+            <Smartphone className="w-3.5 h-3.5 text-indigo-400" />
+            <span>Expo Go & Phone</span>
           </button>
 
           <button
